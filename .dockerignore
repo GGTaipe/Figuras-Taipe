@@ -1,0 +1,3 @@
+# Al contexto de Docker solo entra el jar compilado
+*
+!target/*.jar
