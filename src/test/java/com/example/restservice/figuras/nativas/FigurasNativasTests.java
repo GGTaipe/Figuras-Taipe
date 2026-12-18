@@ -50,6 +50,17 @@ class FigurasNativasTests {
     }
 
     @Test
+    void rechazaUnTrianguloImposible() {
+        FiguraGeometrica figura = new Triangulo();
+        figura.asignar("lado1", 1);
+        figura.asignar("lado2", 1);
+        figura.asignar("lado3", 10);
+
+        assertThrows(IllegalArgumentException.class, figura::calcularArea);
+        assertThrows(IllegalArgumentException.class, figura::calcularPerimetro);
+    }
+
+    @Test
     void avisaQueMedidaFalta() {
         FiguraGeometrica figura = new Rectangulo();
         figura.asignar("base", 4);

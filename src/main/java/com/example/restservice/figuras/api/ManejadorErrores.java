@@ -15,4 +15,10 @@ public class ManejadorErrores {
     public Map<String, String> datosInvalidos(IllegalArgumentException e) {
         return Map.of("mensaje", e.getMessage());
     }
+
+    @ExceptionHandler(RegistroNoAutorizadoException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public Map<String, String> registroNoAutorizado(RegistroNoAutorizadoException e) {
+        return Map.of("mensaje", e.getMessage());
+    }
 }
