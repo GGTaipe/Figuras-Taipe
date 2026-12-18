@@ -1,0 +1,31 @@
+name: CI Spring Boot
+
+on:
+  push:
+    # La rama actual del repositorio es master; main queda lista por si la renombras.
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # verify = compila + tests unitarios (Surefire) + tests de integración *IT (Failsafe) + jar
+      - name: Build & Test
+        run: mvn -B clean verify
+
+      # Solo se llega aquí si todos los tests pasaron
+      - name: Build Docker image
+        run: docker build -t myapp:latest -t myapp:${{ github.sha }} .
