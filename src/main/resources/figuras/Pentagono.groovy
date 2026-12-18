@@ -1,9 +1,13 @@
-import com.example.restservice.figuras.Figura
+import com.example.restservice.figuras.base.FiguraGeometrica
 
-class Pentagono implements Figura {
-    double lado
+class Pentagono extends FiguraGeometrica {
 
-    double area() { Math.sqrt(5 * (5 + 2 * Math.sqrt(5))) / 4 * lado * lado }
+    double calcularArea() {
+        def lado = medida("lado")
+        Math.sqrt(5 * (5 + 2 * Math.sqrt(5))) / 4 * lado * lado
+    }
 
-    double perimetro() { 5 * lado }
+    double calcularPerimetro() {
+        5 * medida("lado")
+    }
 }
